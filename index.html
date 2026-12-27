@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>جدول دراستنا</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fdeae3,#1c1214);--card:light-dark(#fff,#2b1d20);--ink:light-dark(#2a1a1f,#f8ebe8);--mut:light-dark(#75575a,#c4a6a5);--line:light-dark(#f0dad2,#46312f);--top:light-dark(#d9503f,#93332b);--deep:light-dark(#8a3a3f,#ffb3a6);--sun:light-dark(#ffd27a,#5a4218);
+--g:light-dark(#c2255c,#ff8fb3);--a:light-dark(#c2410c,#ffa26b);--c:light-dark(#1864ab,#7fc1ff);--i:light-dark(#2b7a3a,#86d897);--h:light-dark(#862e9c,#e29bf5);--b:light-dark(#0b7285,#6fd3e3);--p:light-dark(#7a4a1d,#dcae80);--e:light-dark(#3b4cb8,#a9b5ff);--r:var(--deep)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:Alexandria,Tahoma,sans-serif;font-weight:700;line-height:1.2;margin:0}
+button,summary{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{background:none;border:0;padding:0}
+:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+.w{max-width:680px;margin:auto;padding-inline:16px}
+header{background:var(--top);color:#fff;padding:22px 0 20px}
+.t{display:flex;justify-content:space-between;align-items:end;gap:12px}h1{font-size:30px}.t .big{font-size:21px;white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;border-radius:5px;background:var(--k,var(--deep));transition:width .25s}
+header .bar{background:#ffffff4d;margin:14px 0 10px;--k:#fff}header p{margin:0}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);padding:12px 0}
+nav .w{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+nav button{min-height:46px;border-radius:12px;background:var(--card);font-weight:600}
+nav button[aria-selected=true]{background:var(--deep);color:var(--bg)}
+.card{background:var(--card);border-radius:18px;padding:14px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal>span{font-size:13px;text-align:center;color:var(--mut)}
+.d{height:58px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.d b{font:700 17px/1 Alexandria,Tahoma,sans-serif}.d.rest{background:var(--sun)}.d small{font-size:13px;line-height:1}
+.d.today b{background:var(--top);color:#fff;border-radius:12px;padding:5px 8px}.d.sel{box-shadow:0 0 0 2.5px var(--deep)}
+.dots{display:flex;gap:3px;height:12px;align-items:center}.dots i{width:9px;height:9px;border-radius:50%;border:2px solid var(--k)}.dots i.on{background:var(--k)}
+.d svg{width:18px;height:14px;color:var(--deep)}
+.dh{display:flex;align-items:center;gap:8px;margin:20px 0 10px}.dh h2{flex:1;font-size:20px;text-align:center}
+.dh button{width:44px;height:44px;border-radius:50%;background:var(--card);display:grid;place-items:center}.dh button:disabled{opacity:.35}.dh svg{width:18px}
+.it{width:100%;display:flex;align-items:center;gap:12px;text-align:start;padding:10px 0;min-height:56px;border-top:1px solid var(--line)}.it:first-child{border-top:0}
+.ck{flex:none;width:28px;height:28px;border-radius:8px;border:2.5px solid var(--k);display:grid;place-items:center}
+.ck svg{width:17px;color:var(--card);opacity:0}.it[aria-pressed=true] .ck{background:var(--k)}.it[aria-pressed=true] .ck svg{opacity:1}
+.it strong{display:block;font-weight:600;line-height:1.35}.it em{display:block;font-style:normal;font-size:14px;font-weight:600;color:var(--k)}
+.it[aria-pressed=true] strong{color:var(--mut);text-decoration:line-through}
+#all{width:100%;min-height:48px;border-radius:14px;background:var(--deep);color:var(--bg);font-weight:600;margin-top:12px}#all.un{background:var(--card);color:var(--ink)}
+.rst{background:var(--sun);text-align:center;font-weight:600;margin:0}
+details{background:var(--card);border-radius:18px;margin-bottom:12px;padding:0 14px}
+summary{list-style:none;display:grid;grid-template-columns:1fr auto 14px;gap:10px;align-items:center;padding:14px 0}summary::-webkit-details-marker{display:none}
+summary .big{font-size:18px;color:var(--k,var(--ink))}summary .bar{grid-column:1/-1}
+summary>svg{width:14px;transition:transform .2s}details[open] summary>svg{transform:rotate(180deg)}
+.o{display:grid;grid-template-columns:62px 1fr;gap:12px;border-top:1px solid var(--line);padding:8px 0}
+.o .n{padding-top:8px}.n b{display:block;font:700 23px/1.1 Alexandria,Tahoma,sans-serif}.n span{font-size:14px;color:var(--mut)}
+.o.now .n b{color:var(--top)}.o.off{background:var(--sun);border:0;border-radius:12px;margin-bottom:12px;padding:8px 12px;align-items:center}.o.off .n{padding:0}.o.off .n span{color:inherit}.o.off p{margin:0;font-weight:600}
+.foot{color:var(--mut);font-size:14px;padding-block:20px 36px;margin-block:0}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="w"><div class="t"><h1>جدول دراستنا</h1><div class="big" id="count"></div></div><div class="bar"><i id="fill"></i></div><p id="late"></p></div></header>
+<nav><div class="w" role="tablist"><button role="tab" id="t0" aria-controls="v0">اليوم</button><button role="tab" id="t1" aria-controls="v1">الأسابيع</button><button role="tab" id="t2" aria-controls="v2">المواد</button></div></nav>
+<main class="w">
+<section id="v0" role="tabpanel" aria-labelledby="t0">
+<div class="card cal" id="cal"></div>
+<div class="dh"><button id="prev" aria-label="اليوم اللي قبله"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3l6 6-6 6"/></svg></button><h2 id="dt" aria-live="polite"></h2><button id="next" aria-label="اليوم اللي بعده"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3L5 9l6 6"/></svg></button></div>
+<div id="items"></div>
+</section>
+<section id="v1" role="tabpanel" aria-labelledby="t1"></section>
+<section id="v2" role="tabpanel" aria-labelledby="t2"></section>
+<p class="foot">العلامات تنحفظ على موبايلك بس، وكل واحد يشوف علاماته هو.</p>
+</main>
+<script>
+{
+const S={g:'Genetics',a:'Anatomy',c:'Cell Physiology',i:'Islamic Thoughts 2',h:'Histology',b:'Biochemistry',p:'Practical Anatomy',e:'Epidemiology',r:'مراجعة'};
+// Each item: id|title. Ids are what ticks are saved under: never renumber them.
+const D=[
+['2026-12-27','g1|Medical genetics','a1|Lower limb bones (5)'],
+['2026-12-28','g2|Cellular & molecular basis of inheritance','a2|Lower limb muscles (6)','c1|Cell membrane'],
+['2026-12-29','g3|Single gene','a3|Lower limb arteries (7)'],
+['2026-12-30','g4|Population genetics','a4|Lower limb nerves (8)','i1|Session 1'],
+['2026-12-31','g5|Chromosome abnormality','a5|Bone-1'],
+['2027-01-01'],
+['2027-01-02','g6|Immunogenetics','a6|Bone-2','c2|Cell membrane 1'],
+['2027-01-03','g7|Prenatal diagnosis (PND)','a7|Upper limb bones (1)'],
+['2027-01-04','g8|Developmental genetics','a8|Upper limb muscles (2)','i2|Session 2'],
+['2027-01-05','g9|Treatment of genetic disease','a9|Upper limb arteries (3)'],
+['2027-01-06','g10|DNA technology','a10|Upper limb nerves (4)','c3|Action potential'],
+['2027-01-07','g11|Genetic counseling','g12|Mutation & repair'],
+['2027-01-08'],
+['2027-01-09','h1|Epithelial','b1|H2O, pH, buffer','p1|اناتومي عملي (المصدر)'],
+['2027-01-10','h2|Connective tissue','e1|Session 1','p2|Limb anatomy practical'],
+['2027-01-11','b2|Amino acids & proteins','e2|Session 2'],
+['2027-01-12','h3|Muscle tissue','b3|Cell biochemistry','p3|Pardis درس ادغام'],
+['2027-01-13','b4|Theory for practical (cell)','e3|Session 3'],
+['2027-01-14','h4|Skin','e4|Session 4','i3|Source'],
+['2027-01-15'],
+['2027-01-16','b5|Carbohydrates','e5|Session 5'],
+['2027-01-17','h5|Blood','b6|Hemoglobin','i4|الترجمة الأولى'],
+['2027-01-18','b7|Vitamins','e6|Session 6'],
+['2027-01-19','e7|Session 7','i5|الترجمة الثانية'],
+['2027-01-20','r1|مراجعة Genetics و Anatomy','r2|أسئلة سنين، والنقاط اللي غلطنا بيها']
+].map(([d,...x])=>({d,x:x.map(s=>{const k=s.indexOf('|');return{id:s.slice(0,k),t:s.slice(k+1)}})}));
+const W=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const WK=[['الأسبوع الأول',0,6],['الأسبوع الثاني',6,13],['الأسبوع الثالث',13,20],['الأسبوع الرابع والمراجعة',20,25]];
+const $=i=>document.getElementById(i),esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const loc=d=>new Date(d+'T12:00:00');
+const today=()=>{const n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')};
+const near=()=>{const i=D.findIndex(o=>o.d>=today());return i<0?D.length-1:i};
+const tick='<svg viewBox="0 0 22 18" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5l6 6L19.5 2.5"/></svg>';
+const arrow='<svg viewBox="0 0 14 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l5 5 5-5"/></svg>';
+// Ticks are saved in this browser under these two keys. Keep the keys and the item ids.
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch{return{}}};
+const old=load('study-cal-saved'),marks=load('study-cal-pending');
+const done=id=>id in marks?marks[id]:!!old[id];
+const mark=(id,v)=>{marks[id]=v;try{localStorage.setItem('study-cal-pending',JSON.stringify(marks))}catch{}};
+const all=D.flatMap(o=>o.x),books=all.filter(q=>q.id[0]!=='r');
+const date=dt=>'<bdi>'+dt.getDate()+' '+(dt.getMonth()===11?'December':'January')+'</bdi>';
+const kc=q=>`style="--k:var(--${q.id[0]})"`;
+const item=(q,p,sub)=>`<button class="it" id="${p}${q.id}" data-id="${q.id}" ${kc(q)} aria-pressed="${done(q.id)}"><span class="ck">${tick}</span><span><strong><bdi>${esc(q.t)}</bdi></strong>${sub?`<em>${sub}</em>`:''}</span></button>`;
+const subj=q=>q.id[0]==='r'?'':'<bdi>'+S[q.id[0]]+'</bdi>';
+let sel=near(),tab=0,seen=today();
+const open={};WK.forEach((w,i)=>open['w'+i]=sel>=w[1]&&sel<w[2]);
+const fold=(key,name,list,body,st='')=>{const n=list.filter(q=>done(q.id)).length;return `<details data-k="${key}"${open[key]?' open':''} ${st}><summary id="s-${key}"><span class="big">${name}</span><span>${n} من ${list.length}</span>${arrow}<span class="bar"><i style="width:${n/list.length*100}%"></i></span></summary>${body}</details>`};
+function draw(){
+  const f=document.activeElement?.id,t=today(),n=books.filter(q=>done(q.id)).length;
+  $('count').textContent=n+' من '+books.length;$('fill').style.width=n/books.length*100+'%';
+  const late=D.filter(o=>o.d<t).flatMap(o=>o.x).filter(q=>!done(q.id)).length;
+  $('late').textContent=n===books.length?'خلصت كل الملازم، عاشت إيدك':late?'باقيلك من الأيام اللي فاتت: '+late:'ماكو شي متأخر عليك';
+  [0,1,2].forEach(i=>{$('t'+i).setAttribute('aria-selected',i===tab);$('v'+i).hidden=i!==tab});
+  $('cal').innerHTML=['سبت','أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة'].map(w=>`<span>${w}</span>`).join('')+'<span></span>'+D.map((o,i)=>{
+    const k=o.x.filter(q=>done(q.id)).length,full=o.x.length&&k===o.x.length,dt=loc(o.d);
+    return `<button class="d${o.x.length?'':' rest'}${o.d===t?' today':''}${i===sel?' sel':''}" id="d${i}" data-i="${i}" aria-label="${W[dt.getDay()]} ${dt.getDate()}، ${o.x.length?`خلصت ${k} من ${o.x.length}`:'راحة'}"><b>${dt.getDate()}</b>${!o.x.length?'<small>راحة</small>':full?tick:'<span class="dots">'+o.x.map(q=>`<i ${kc(q)} class="${done(q.id)?'on':''}"></i>`).join('')+'</span>'}</button>`}).join('');
+  const o=D[sel],dt=loc(o.d),full=o.x.every(q=>done(q.id));
+  $('dt').innerHTML=(o.d===t?'اليوم، ':'')+W[dt.getDay()]+' '+date(dt);
+  $('prev').disabled=!sel;$('next').disabled=sel===D.length-1;
+  $('items').innerHTML=o.x.length?'<div class="card">'+o.x.map(q=>item(q,'',subj(q))).join('')+`</div><button id="all" class="${full?'un':''}">${full?'شيل علامات هذا اليوم':'خلصت اليوم كله'}</button>`:'<p class="card rst">راحة كاملة، بلا دراسة أبد</p>';
+  $('v1').innerHTML=WK.map(([name,a,z],i)=>{const ds=D.slice(a,z);return fold('w'+i,name,ds.flatMap(o=>o.x),ds.map(o=>{const x=loc(o.d);return `<div class="o${o.d===t?' now':''}${o.x.length?'':' off'}"><div class="n"><b>${x.getDate()}</b><span>${W[x.getDay()]}</span></div>${o.x.length?'<div>'+o.x.map(q=>item(q,'l-',subj(q))).join('')+'</div>':'<p>راحة كاملة</p>'}</div>`}).join(''))}).join('');
+  $('v2').innerHTML=Object.keys(S).filter(k=>k!=='r').map(k=>{const l=books.filter(q=>q.id[0]===k);return fold(k,'<bdi>'+S[k]+'</bdi>',l,l.map(q=>{const x=loc(D.find(o=>o.x.includes(q)).d);return item(q,'m-',W[x.getDay()]+' '+date(x))}).join(''),`style="--k:var(--${k})"`)}).join('');
+  if(f&&f!==document.activeElement?.id)$(f)?.focus({preventScroll:true});
+}
+document.addEventListener('toggle',e=>{const k=e.target.dataset?.k;if(k)open[k]=e.target.open},true);
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.id)mark(b.dataset.id,!done(b.dataset.id));
+  else if(b.dataset.i)sel=+b.dataset.i;
+  else if(b.id==='all'){const x=D[sel].x,v=!x.every(q=>done(q.id));x.forEach(q=>mark(q.id,v))}
+  else if(b.id==='prev')sel--;
+  else if(b.id==='next')sel++;
+  else if(b.role==='tab'||b.getAttribute('role')==='tab'){tab=+b.id[1];scrollTo(0,0)}
+  draw();
+});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&seen!==today()){seen=today();sel=near();draw()}});
+draw();
+}
+</script>
+</body>
+</html>
